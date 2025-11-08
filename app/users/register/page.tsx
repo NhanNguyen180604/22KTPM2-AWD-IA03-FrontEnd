@@ -34,7 +34,7 @@ const validateConfirmPassword = (password: string, confirmPassword: string) => {
 }
 
 const postRegister = async (registerInfo: {}) => {
-    const response = await fetch("http://localhost:8000/users/register", {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL!}/users/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(registerInfo),

@@ -21,7 +21,7 @@ const validateEmail = (email: string) => {
 };
 
 const postLogin = async (loginInfo: {}) => {
-    const response = await fetch("http://localhost:8000/users/login", {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL!}/users/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(loginInfo),
@@ -178,7 +178,7 @@ const LoginPage = () => {
                             role="status"
                             aria-live="polite"
                         >
-                            Login successful. Redirecting to Home...
+                            Login successfully. Redirecting to Home...
                         </div>
 
                         <div
