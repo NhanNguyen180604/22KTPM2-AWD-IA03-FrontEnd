@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import QueryProvider from "./components/query-providers";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,9 +26,24 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased h-screen`}
       >
-        {children}
+        <header className="bg-gray-950 flex justify-between items-center h-1/8 p-2 md:h-1/10">
+          <a href="/" className="text-white ms-2 md:ms-6 font-bold">
+            Shadow Of Ragnarok Bus
+          </a>
+          <div className="me-2 md:me-6 grid grid-rows-2 md:grid-cols-2 md:grid-rows-1 gap-2">
+            <a href="/users/login"
+              className="bg-white px-3 py-1 rounded-md font-bold text-center">
+              Login
+            </a>
+            <a href="/users/register"
+              className="bg-white px-3 py-1 rounded-md font-bold text-center">
+              Register
+            </a>
+          </div>
+        </header>
+        <QueryProvider>{children}</QueryProvider>
       </body>
     </html>
   );
